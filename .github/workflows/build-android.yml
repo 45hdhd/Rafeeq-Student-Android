@@ -64,4 +64,12 @@ jobs:
       - name: Rename and stage APK
         run: |
           mkdir -p out_apk
-          cp app/build/outputs/apk/debug/app-debug.apk out_
+          cp app/build/outputs/apk/debug/app-debug.apk out_apk/Rafeeq_Student.apk
+          ls -lh out_apk/
+
+      - name: Upload Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rafeeq-Student-APK
+          path: out_apk/Rafeeq_Student.apk
+          if-no-files-found: error
